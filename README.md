@@ -166,3 +166,11 @@ outputs/runs/<run_name>/
     *.jpg
     *_annotated.png
 ```
+
+Done by:
+- Kim Bogyeong
+- Chia Yuan Jun
+- Lee Jinseo (Jason)
+- Lee Haeeun (Chloe)
+- Sun Zi Xiao (Cindy)
+- Su Yi Maung (Monica)
