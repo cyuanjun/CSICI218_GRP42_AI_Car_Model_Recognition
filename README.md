@@ -167,6 +167,71 @@ outputs/runs/<run_name>/
     *_annotated.png
 ```
 
+# `restructure_stanford_cars.py`
+
+Reorganizes Stanford Cars images into class-based folders using `.mat` annotations.
+
+## What it does
+
+- Reads class names from `cars_meta.mat`
+- Reads image/class mappings from annotation files
+- Creates output like:
+
+```
+archive_by_class/
+  train/<class_name>/*.jpg
+  test/<class_name>/*.jpg
+```
+
+## Requirements 
+- Python 3.8+
+- `scipy`
+
+Install dependency:
+```
+pip install scipy
+```
+
+---
+
+## Expected default dataset layout
+
+```
+archive/
+  cars_train/cars_train/*.jpg
+  cars_test/cars_test/*.jpg
+  car_devkit/devkit/
+    cars_meta.mat
+    cars_train_annos.mat
+    cars_test_annos.mat
+```
+
+---
+
+## Usage
+
+Basic:
+
+```
+python3 restructure_stanford_cars.py --split both --mode copy
+```
+### Arguments
+- archive-dir (default: archive)
+Root of Stanford Cars archive.
+
+- split (choices: train, test, both; default: both)
+Which split to process.
+
+- mode (choices: copy, move, symlink; default: copy)
+File placement strategy.
+
+- out-dir (default: archive_by_class)
+Output root directory.
+
+- test-annos (optional)
+Explicit path to test annotation file (prefer labels-included test annotations).
+
+
 Done by:
 - Kim Bogyeong
 - Chia Yuan Jun
